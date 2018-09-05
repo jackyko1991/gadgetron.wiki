@@ -86,23 +86,23 @@ i.e. All git clone command should work under `C:\Libraries`
 5. Set build type to `Release` and `x64`
 6. Build
 
-## Install MKL
+### Install MKL
 Compilation for LAPACK in Windows is difficult due to lack of Fortran compiler that compatible with MSVC and CMake. It is much easier to use MKL for CPU BLAS computations.
 1. Download MKL for Windows [here](https://software.intel.com/en-us/mkl)
 2. Install MKL with Intel(R) 64 architecture 
 
-## Install OpenBLAS
+### Install OpenBLAS
 1. `git clone https://github.com/xianyi/OpenBLAS.git`
 2. Configure CMake with default values
 3. Generate and Build
 
-##Install the latest Boost release
+### Install the latest Boost release
 
 We recommend using the precompiled binaries from [Boost C++](https://sourceforge.net/projects/boost/files/boost-binaries/)
 
 Just install everything, you might need other components later.
 
-##Install HDF5
+### Install HDF5
 You will need the HDF5 library and HDFView application to view data files used by the Gadgetron
 1. `git clone https://github.com/live-clones/hdf5.git`
 2. Configure CMake with following:
@@ -113,7 +113,7 @@ You will need the HDF5 library and HDFView application to view data files used b
     ```
 3. Generate and Build
 
-##Install sphinx_bootstrap_theme
+### Install sphinx_bootstrap_theme
 
 Sphinx is the HTML documentation generation for ISMRMRD, which is mandatory in ISMRMRD build
 
@@ -121,7 +121,7 @@ Sphinx is the HTML documentation generation for ISMRMRD, which is mandatory in I
 1. Press `Start` and type `cmd`
 2. Type `pip install sphinx_bootstrap_theme` in the console
 
-##Install the ISMRM Raw Data format (ISMRMRD)
+### Install the ISMRM Raw Data format (ISMRMRD)
 
 Detailed instructions are available at (<http://ismrmrd.github.io>).    
 
@@ -149,7 +149,7 @@ Note: use the '/' instead of '\'
 
 Configure, Generate and Build
 
-##Download and compile the Google Test if you want to use the unit test framework. <https://code.google.com/p/googletest/downloads/detail?name=gtest-1.7.0.zip>
+### Download and compile the Google Test if you want to use the unit test framework. <https://code.google.com/p/googletest/downloads/detail?name=gtest-1.7.0.zip>
 
 Unzip the gtest-1.7.0.zip to C:/Libraries/gtest-1.7.0
     
@@ -168,7 +168,7 @@ Hit Generate
 
 Then in the C:/Libraries/gtest-1.7.0/vc10, open the visual studio solution 'gtest.sln', compile both Debug and Release version.
 
-##Install the Armadillo C++ linear algebra library 
+### Install the Armadillo C++ linear algebra library 
 
 1. `git clone git@gitlab.com:conradsnicta/armadillo-code.git`
 2. Configure CMake with following:
@@ -218,12 +218,12 @@ Then in the C:/Libraries/armadillo-4.000.2/vc10, open the visual studio solution
 
 In the C:/Libraries/armadillo-4.000.2/install/include/armadillo_bits/config.hpp, uncomment #define ARMA_BLAS_LONG_LONG again. It is due to that the default config.hpp.cmake coming with the armadillo package disables the 64bit interface for BLAS and LAPACK.
 
-## Qt (Optional)
+### Qt (Optional)
 Qt is a framework for Gadgetron GUI developments. If you wish to build GUI applications, this dependency is essential.
 1. Download [Qt](https://www.qt.io/download), recommended to use Qt5
 2. Follow the instruction from the wizard
 
-##Gadgetron
+### Gadgetron
 1. `git clone https://github.com/gadgetron/gadgetron.git`
 2. Configure CMake with following:
 - Boost
