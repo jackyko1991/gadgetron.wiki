@@ -10,6 +10,8 @@
     * [[Linux Installation]]
     * [[Using Docker]]
     * [[Mac OS X Installation]]
+    * [[Windows 10 Installation]]
+    * [[Windows 7 Installation]]
     * [[Gadgetron Hello World]]
 
 * Framework Overview
