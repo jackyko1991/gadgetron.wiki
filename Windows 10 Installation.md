@@ -74,7 +74,7 @@ i.e. All git clone command should work under `C:\Libraries`
 1. Download ACE for windows [here](http://download.dre.vanderbilt.edu/previous_versions/ACE-6.5.1.zip)
 2. Unpack ACE
 3. Add `config.h` in `<ACE_ROOT>/ace/` with the following content:
-    ```
+    ```C++
     //We are on Windows
     #include "ace/config-win32.h" 
 
@@ -87,7 +87,7 @@ i.e. All git clone command should work under `C:\Libraries`
 6. Build
 
 ### Install MKL
-Compilation for LAPACK in Windows is difficult due to lack of Fortran compiler that compatible with MSVC and CMake. It is much easier to use MKL for CPU BLAS computations.
+Compilation for LAPACK in Windows is difficult due to lack of Fortran compiler that compatible with MSVC and CMake. It is much easier to use MKL for CPU BLAS computations. MKL has been tested to work on AMD Ryzen CPUs.
 1. Download MKL for Windows [here](https://software.intel.com/en-us/mkl)
 2. Install MKL with Intel(R) 64 architecture 
 
@@ -288,10 +288,22 @@ Qt is a framework for Gadgetron GUI developments. If you wish to build GUI appli
 
 3. Configure, Generate
 
-You should now have a visual studio project that you can open and build (try Release/x64 mode and try the install target). If you are lacking sufficient write permission to install in the default location, run Visual Studio as Administrator or change CMAKE_INSTALL_PREFIX to a folder to which you have write permissions. Notice that /gadgetron is automatically appended to the path you specify.
+You should now have a visual studio project that you can open and build (try Release/x64 mode and try the install target). If you are lacking sufficient write permission to install in the default location, run Visual Studio as Administrator or change `CMAKE_INSTALL_PREFIX` to a folder to which you have write permissions. Notice that /gadgetron is automatically appended to the path you specify.
 
+### System Paths
 Before attempting to run any reconstructions, please set the environment variable GADGETRON_HOME to point to the installation folder of your Gadgetron installation and make sure that the paths of all dependencies are in your PATH environment variable.
 
-If your working directory is not 'C:/Libraries/', the compilation process should be changed accordingly.
+If your working directory is not `C:/Libraries/`, the compilation process should be changed accordingly.
 
-You now have a working installation of the Gadgetron in Windows. Follow the instructions below to run a simple reconstruction example ([Gadgetron Hello World])
+One easier method is to copy all the necessary DLLs to the directory containing `gadgetron.exe`, which should be in `<CMAKE_INSTALL_PREFIX>/bin` by default:
+    - ACE
+    - Aramdillo
+    - Boost
+    - Nvidia/Cuda
+    - FFTW3
+    - Gadgetron
+    - HDF5
+    - MKL (note that OpenMP dll is shipped with associated MKL package)
+    - OpenBLAS
+
+You now have a working installation of the Gadgetron in Windows. Follow the instructions below to run a simple reconstruction example [[Gadgetron Hello World]]
